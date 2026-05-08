@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import './App.css'
 
 type PersonType = 'physical' | 'legal';
 type EngineType = 'fuel' | 'electric';
@@ -108,108 +109,82 @@ export const App = () => {
     };
 
     return (
-        <div style={styles.wrapper}>
-            <div style={styles.container}>
-                <h1 style={styles.title}>Калькулятор растаможки РБ</h1>
+        <div className="wrapper">
+            <div className="container">
+                <h1 className="title">Калькулятор растаможки РБ</h1>
 
-                <div style={styles.layout}>
-                    <section style={styles.formSection}>
-                        <div style={styles.field}>
-                            <label style={styles.label}>Тип лица</label>
-                            <select name="personType" value={formData.personType} onChange={handleChange} style={styles.select}>
+                <div className="layout">
+                    <section className="form-section">
+                        <div className="field">
+                            <label className="label">Тип лица</label>
+                            <select name="personType" value={formData.personType} onChange={handleChange} className="select">
                                 <option value="physical">Физическое лицо</option>
                                 <option value="legal">Юридическое лицо</option>
                             </select>
                         </div>
 
-                        <div style={styles.field}>
-                            <label style={styles.label}>Тип двигателя</label>
-                            <select name="engineType" value={formData.engineType} onChange={handleChange} style={styles.select}>
+                        <div className="field">
+                            <label className="label">Тип двигателя</label>
+                            <select name="engineType" value={formData.engineType} onChange={handleChange} className="select">
                                 <option value="fuel">ДВС (Бензин/Дизель)</option>
                                 <option value="electric">Электромобиль</option>
                             </select>
                         </div>
 
-                        <div style={styles.field}>
-                            <label style={styles.label}>Возраст автомобиля</label>
-                            <select name="ageCategory" value={formData.ageCategory} onChange={handleChange} style={styles.select}>
+                        <div className="field">
+                            <label className="label">Возраст автомобиля</label>
+                            <select name="ageCategory" value={formData.ageCategory} onChange={handleChange} className="select">
                                 <option value="new">До 3-х лет</option>
                                 <option value="medium">От 3-х до 5 лет</option>
                                 <option value="old">Более 5 лет</option>
                             </select>
                         </div>
 
-                        <div style={styles.field}>
-                            <label style={styles.label}>Стоимость (€)</label>
-                            <input type="number" name="priceEur" value={formData.priceEur} onChange={handleChange} style={styles.input} />
+                        <div className="field">
+                            <label className="label">Стоимость (€)</label>
+                            <input type="number" name="priceEur" value={formData.priceEur} onChange={handleChange} className="input" />
                         </div>
 
-                        <div style={styles.field}>
-                            <label style={styles.label}>Объем двигателя (см³)</label>
-                            <input type="number" name="engineVolumeCm3" value={formData.engineVolumeCm3} onChange={handleChange} style={styles.input} placeholder="Например: 1600" />
+                        <div className="field">
+                            <label className="label">Объем двигателя (см³)</label>
+                            <input type="number" name="engineVolumeCm3" value={formData.engineVolumeCm3} onChange={handleChange} className="input" placeholder="Например: 1600" />
                         </div>
 
                         {formData.personType === 'physical' && (
-                            <div style={styles.checkboxContainer}>
+                            <div className="checkbox-container">
                                 <input type="checkbox" id="u140" name="isPrivileged" checked={formData.isPrivileged} onChange={handleChange} />
-                                <label htmlFor="u140" style={styles.checkboxLabel}>Льгота (Указ №140)</label>
+                                <label htmlFor="u140" className="checkbox-label">Льгота (Указ №140)</label>
                             </div>
                         )}
                     </section>
 
-                    <section style={styles.resultSection}>
-                        <h2 style={styles.resultTitle}>Итого к оплате:</h2>
-                        <div style={styles.totalAmount}>{result.total.toLocaleString()} €</div>
-                        <div style={styles.divider} />
-                        <div style={styles.row}><span>Пошлина:</span><span style={styles.bold}>{result.customsDuty.toLocaleString()} €</span></div>
-                        <div style={styles.row}><span>Утильсбор:</span><span>{result.utilizationFee} €</span></div>
-                        <div style={styles.row}><span>Оформление:</span><span>{result.customsFee} €</span></div>
+                    <section className="result-section">
+                        <h2 className="result-title">Итого к оплате:</h2>
+                        <div className="total-amount">{result.total.toLocaleString()} €</div>
+
+                        <div className="divider" />
+
+                        <div className="row">
+                            <span>Пошлина:</span>
+                            <span className="bold">{result.customsDuty.toLocaleString()} €</span>
+                        </div>
+
+                        <div className="row">
+                            <span>Утильсбор:</span>
+                            <span>{result.utilizationFee} €</span>
+                        </div>
+
+                        <div className="row">
+                            <span>Оформление:</span>
+                            <span>{result.customsFee} €</span>
+                        </div>
+
+                        {formData.isPrivileged && (
+                            <div className="badge">Скидка 50% применена</div>
+                        )}
                     </section>
                 </div>
             </div>
         </div>
     );
-};
-
-const styles: { [key: string]: React.CSSProperties } = {
-    wrapper: { backgroundColor: '#f4f7f6', minHeight: '100vh', padding: '40px 20px' },
-    container: {
-        maxWidth: '900px',
-        margin: '0 auto',
-        backgroundColor: '#fff',
-        borderRadius: '12px',
-        padding: '30px',
-        boxShadow: '0 10px 25px rgba(0,0,0,0.05)',
-        fontFamily: 'Segoe UI, Roboto, sans-serif'
-    },
-    title: { textAlign: 'center', marginBottom: '30px', color: '#1a1a1a', fontSize: '24px' },
-    layout: { display: 'flex', gap: '40px', flexWrap: 'wrap' },
-    formSection: { flex: '1 1 400px' },
-    resultSection: {
-        flex: '1 1 300px',
-        backgroundColor: '#f8f9fa',
-        padding: '25px',
-        borderRadius: '10px',
-        border: '1px solid #e9ecef'
-    },
-    field: { marginBottom: '18px' },
-    label: { display: 'block', marginBottom: '6px', fontSize: '14px', color: '#666', fontWeight: 500 },
-    input: { width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #ddd', boxSizing: 'border-box' },
-    select: { width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #ddd', backgroundColor: '#fff' },
-    checkboxContainer: { display: 'flex', alignItems: 'center', gap: '10px', marginTop: '10px' },
-    checkboxLabel: { fontSize: '14px', color: '#333', cursor: 'pointer' },
-    resultTitle: { fontSize: '18px', color: '#444', marginBottom: '10px' },
-    totalAmount: { fontSize: '36px', fontWeight: 'bold', color: '#007bff', marginBottom: '20px' },
-    divider: { height: '1px', backgroundColor: '#dee2e6', margin: '15px 0' },
-    row: { display: 'flex', justifyContent: 'space-between', marginBottom: '10px', fontSize: '15px' },
-    bold: { fontWeight: 'bold' },
-    badge: {
-        marginTop: '20px',
-        padding: '8px',
-        backgroundColor: '#d4edda',
-        color: '#155724',
-        borderRadius: '4px',
-        fontSize: '13px',
-        textAlign: 'center'
-    }
 };
